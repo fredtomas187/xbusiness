@@ -29,7 +29,7 @@ Depois, escaneia o QR code com o Expo Go.
 ## Estrutura de rotas (Expo Router 4)
 
 ```
-src/app/
+app/
 ├── _layout.tsx                  ← Root layout (QueryClient + AuthGuard)
 ├── auth/
 │   ├── _layout.tsx              ← Stack de autenticação

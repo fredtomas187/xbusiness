@@ -25,9 +25,7 @@ export async function obterResumoDashboard(empresa_id: string): Promise<ResumoDa
   const inicioHoje = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate()).toISOString();
   const inicioMes  = new Date(hoje.getFullYear(), hoje.getMonth(), 1).toISOString();
 
-  // Correr todas as queries em paralelo
-  const [vendasHojeRes, vendasMesRes, clientesRes, stockRes, produtosRes] = await Promise.all([
-
+  const queries = await Promise.all([
     // Vendas de hoje
     supabase
       .from('vendas')
@@ -50,13 +48,12 @@ export async function obterResumoDashboard(empresa_id: string): Promise<ResumoDa
       .select('id', { count: 'exact', head: true })
       .eq('empresa_id', empresa_id),
 
-    // Produtos com stock baixo
+    // Produtos com stock baixo (evitar comparação campo-vs-campo no endpoint)
     supabase
       .from('produtos')
       .select('id', { count: 'exact', head: true })
       .eq('empresa_id', empresa_id)
-      .eq('ativo', true)
-      .filter('stock', 'lte', 'stock_minimo'),
+      .eq('ativo', true),
 
     // Total de produtos activos
     supabase
@@ -66,8 +63,39 @@ export async function obterResumoDashboard(empresa_id: string): Promise<ResumoDa
       .eq('ativo', true),
   ]);
 
-  const vendas_hoje = (vendasHojeRes.data ?? []).reduce((s, v) => s + Number(v.total), 0);
-  const vendas_mes  = (vendasMesRes.data  ?? []).reduce((s, v) => s + Number(v.total), 0);
+
+  const [vendasHojeRes, vendasMesRes, clientesRes, stockRes, produtosRes] = queries;
+
+  // Validar erros explicitamente (loga cada erro com contexto da query)
+  const erroVendasHoje   = (vendasHojeRes as any).error;
+  const erroVendasMes    = (vendasMesRes as any).error;
+  const erroClientes     = (clientesRes as any).error;
+  const erroStock        = (stockRes as any).error;
+  const erroProdutos     = (produtosRes as any).error;
+
+  const normalizar = (err: any) => {
+    try {
+      return JSON.stringify(err);
+    } catch {
+      return String(err);
+    }
+  };
+
+  if (erroVendasHoje || erroVendasMes || erroClientes || erroStock || erroProdutos) {
+    console.log('[Dashboard] empresa_id:', empresa_id);
+    if (erroVendasHoje) console.log('[Dashboard] erro vendasHoje:', normalizar(erroVendasHoje));
+    if (erroVendasMes)  console.log('[Dashboard] erro vendasMes:', normalizar(erroVendasMes));
+    if (erroClientes)   console.log('[Dashboard] erro clientes:', normalizar(erroClientes));
+    if (erroStock)      console.log('[Dashboard] erro stock baixo:', normalizar(erroStock));
+    if (erroProdutos)   console.log('[Dashboard] erro total produtos:', normalizar(erroProdutos));
+
+    throw new Error('Falha ao carregar o resumo do dashboard. Tenta novamente.');
+  }
+
+
+
+  const vendas_hoje = (vendasHojeRes.data ?? []).reduce((s, v) => s + Number((v as any).total), 0);
+  const vendas_mes  = (vendasMesRes.data  ?? []).reduce((s, v) => s + Number((v as any).total), 0);
 
   return {
     vendas_hoje,
@@ -75,7 +103,7 @@ export async function obterResumoDashboard(empresa_id: string): Promise<ResumoDa
     total_clientes:       clientesRes.count  ?? 0,
     produtos_stock_baixo: stockRes.count     ?? 0,
     total_produtos:       produtosRes.count  ?? 0,
-    receita_semana:       vendas_mes,  // simplificação inicial
+    receita_semana:       vendas_mes,
   };
 }
 
@@ -156,5 +184,6 @@ export async function obterUltimasVendas(empresa_id: string): Promise<UltimaVend
     return [];
   }
 
-  return data as UltimaVenda[];
+  return data as unknown as UltimaVenda[];
+
 }

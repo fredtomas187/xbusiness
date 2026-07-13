@@ -1,24 +1,38 @@
 export const COLORS = {
-  primary: '#2D7BFF',
-  primaryDark: '#1A5FCC',
-  primaryLight: '#EBF2FF',
-  accent: '#00D4AA',
-  accentDark: '#00A882',
+  // Primary: Dourado (gold)
+  primary: '#D4AF37',
+  primaryDark: '#B8860B',
+  primaryLight: '#FFE8A1',
+
+  // Accent: Verde
+  accent: '#10B981',
+  accentDark: '#0E9A6C',
+
+  // Standard semantic colors
   danger: '#FF4757',
-  warning: '#FFA502',
-  success: '#2ED573',
+  warning: '#D4AF37',
+  success: '#10B981',
   info: '#1E90FF',
+
+  // Background / surfaces: branco
   dark: '#0A0F1E',
   dark2: '#131929',
   dark3: '#1E2A3E',
-  gray: '#64748B',
-  grayLight: '#94A3B8',
-  grayXLight: '#E2E8F0',
+  gray: '#FFFFFF',
+  grayLight: '#F3F4F6',
+  grayXLight: '#F8FAFC',
   white: '#FFFFFF',
-  surface: '#F8FAFC',
+  surface: '#FFFFFF',
+
+  // Text
   text: '#0F172A',
   textSecondary: '#64748B',
   textMuted: '#94A3B8',
+  // Liquid glass specifics
+  glassBackground: 'rgba(255,255,255,0.06)',
+  glassHighlight: 'rgba(255,255,255,0.12)',
+  glassBorder: 'rgba(255,255,255,0.14)',
+  glassShadow: 'rgba(2,6,23,0.6)',
 } as const;
 
 export const FONTS = {

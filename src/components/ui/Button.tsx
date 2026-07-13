@@ -1,5 +1,5 @@
-import { TouchableOpacity, Text, ActivityIndicator, StyleSheet, ViewStyle } from 'react-native';
 import { COLORS, RADIUS, SPACING } from '@/constants';
+import { ActivityIndicator, StyleSheet, Text, TouchableOpacity, ViewStyle } from 'react-native';
 
 type Variant = 'primary' | 'secondary' | 'danger' | 'ghost';
 
@@ -14,13 +14,13 @@ interface Props {
 }
 
 const BG: Record<Variant, string> = {
-  primary:   COLORS.primary,
-  secondary: COLORS.dark3,
-  danger:    COLORS.danger,
+  primary:   COLORS.glassBackground,
+  secondary: COLORS.glassBackground,
+  danger:    COLORS.glassBackground,
   ghost:     'transparent',
 };
 const FG: Record<Variant, string> = {
-  primary:   COLORS.white,
+  primary:   COLORS.primaryDark,
   secondary: COLORS.white,
   danger:    COLORS.white,
   ghost:     COLORS.primary,
@@ -32,14 +32,14 @@ export function Button({ label, onPress, variant = 'primary', loading, disabled,
     <TouchableOpacity
       style={[
         styles.btn,
-        { backgroundColor: BG[variant], borderColor: variant === 'ghost' ? COLORS.primary : 'transparent' },
+        { backgroundColor: BG[variant], borderColor: variant === 'ghost' ? COLORS.primary : COLORS.glassBorder },
         fullWidth && { width: '100%' },
         isOff && styles.off,
         style,
       ]}
       onPress={onPress}
       disabled={isOff}
-      activeOpacity={0.8}
+      activeOpacity={0.85}
     >
       {loading ? (
         <ActivityIndicator color={FG[variant]} size="small" />
@@ -51,7 +51,7 @@ export function Button({ label, onPress, variant = 'primary', loading, disabled,
 }
 
 const styles = StyleSheet.create({
-  btn: { paddingHorizontal: SPACING.lg, paddingVertical: 13, borderRadius: RADIUS.md, alignItems: 'center', justifyContent: 'center', borderWidth: 1.5, minWidth: 80 },
+  btn: { paddingHorizontal: SPACING.lg, paddingVertical: 13, borderRadius: RADIUS.md, alignItems: 'center', justifyContent: 'center', borderWidth: 1.25, minWidth: 80 },
   label: { fontSize: 15, fontWeight: '700' },
   off: { opacity: 0.45 },
 });

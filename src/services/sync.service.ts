@@ -3,26 +3,32 @@
  * Usa expo-network (incluído no Expo SDK 52) em vez de @react-native-community/netinfo.
  */
 import * as Network from 'expo-network';
+import { useAppStore } from '../store/app.store';
 import { getPendingVendas, markVendaSynced } from './db.local';
 import { vendasService } from './vendas.service';
-import { useAppStore } from '../store/app.store';
 
 let _interval: ReturnType<typeof setInterval> | null = null;
 
 export function startSync() {
   // Verifica conectividade a cada 15 segundos
+  let backoffMs = 15000;
+
   _interval = setInterval(async () => {
     try {
       const state = await Network.getNetworkStateAsync();
       const isOnline = state.isConnected === true && state.isInternetReachable === true;
       useAppStore.getState().setOffline(!isOnline);
+
       if (isOnline) {
         await syncVendas();
+        backoffMs = 15000; // reset ao sucesso
       }
     } catch {
-      // Falha silenciosa — a app continua a funcionar offline
+      // diagnóstico mínimo sem vazar dados; manter offline-friendly
+      console.warn('[Sync] Falha ao verificar/sincronizar.');
+      backoffMs = Math.min(backoffMs * 2, 120000);
     }
-  }, 15000);
+  }, backoffMs);
 
   // Verificação imediata ao iniciar
   Network.getNetworkStateAsync().then((state) => {

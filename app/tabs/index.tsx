@@ -1,21 +1,26 @@
-import {
-  ScrollView, View, Text, StyleSheet,
-  TouchableOpacity, RefreshControl, ActivityIndicator,
-} from 'react-native';
-import { router } from 'expo-router';
-import { useAuthStore } from '@/store/auth.store';
-import { useResumoDashboard, useVendasSemana, useProdutosStockBaixo, useUltimasVendas } from '@/hooks/useDashboard';
 import { KpiCard } from '@/components/charts/KpiCard';
 import { MiniBarChart } from '@/components/charts/MiniBarChart';
 import { OfflineBanner } from '@/components/layout/OfflineBanner';
-import { COLORS, SPACING, RADIUS, MOEDA_SIMBOLO } from '@/constants';
+import { COLORS, MOEDA_SIMBOLO, RADIUS, SPACING } from '@/constants';
+import { useProdutosStockBaixo, useResumoDashboard, useUltimasVendas, useVendasSemana } from '@/hooks/useDashboard';
+import { useAuthStore } from '@/store/auth.store';
+import { router } from 'expo-router';
+import {
+  ActivityIndicator,
+  RefreshControl,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 
 // ─── Módulos disponíveis ──────────────────────────────────────────────────────
 const MODULOS = [
   { id: 'vendas',        label: 'Vendas',        emoji: '🛒', cor: '#C9A84C' },
   { id: 'compras',       label: 'Compras',        emoji: '📦', cor: '#00D4AA' },
   { id: 'rh',            label: 'RH',             emoji: '👥', cor: '#A855F7' },
-  { id: 'contabilidade', label: 'Contabilidade',  emoji: '📋', cor: '#F59E0B' },
+  { id: 'contabilidade', label: 'Contabilidade',  emoji: '📋', cor: '#18d2d269' },
   { id: 'financeiro',    label: 'Financeiro',     emoji: '📊', cor: '#10B981' },
   { id: 'wallet',        label: 'X Wallet',       emoji: '💳', cor: '#3B82F6' },
   { id: 'marketplace',   label: 'Marketplace',    emoji: '🏪', cor: '#EF4444' },

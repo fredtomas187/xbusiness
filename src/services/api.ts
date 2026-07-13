@@ -1,12 +1,15 @@
-import { API_BASE_URL, SUPABASE_ANON_KEY } from '@/constants'; // vamos criar isso
 import axios from 'axios';
 
+// Este projecto usa Supabase via `supabase-js` (em `src/services/supabase.ts`).
+// O Axios aqui não deve tentar usar `anon key` como Bearer token.
+// Mantemos o cliente apenas como placeholder (se necessário no futuro).
+
 export const api = axios.create({
-  baseURL: API_BASE_URL, // https://dezjsbvnpourvczctngn.supabase.co/rest/v1
+  // Não usado neste projecto (Supabase via `supabase-js`).
+  baseURL: '',
   timeout: 15000,
-  headers: { 
+  headers: {
     'Content-Type': 'application/json',
-    'apikey': SUPABASE_ANON_KEY, //
-    'Authorization': `Bearer ${SUPABASE_ANON_KEY}`, //
   },
 });
+

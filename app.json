@@ -16,7 +16,7 @@
     "android": {
       "package": "ao.xbusiness.app",
       "adaptiveIcon": {
-        "backgroundColor": "#0A0F1E"
+        "backgroundColor": "#D4AF37"
       }
     },
     "web": {
@@ -30,8 +30,7 @@
         {
           "useSQLCipher": false
         }
-      ],
-      "expo-secure-store"
+      ]
     ],
     "scheme": "xbusiness",
     "experiments": {
